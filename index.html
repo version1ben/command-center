@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1a1622">
+<meta name="description" content="A personal control center for sleep, workouts, coding and Depop revenue.">
+<title>Command Center</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1117'/%3E%3Cg stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M9 9l14 14M23 9 9 23'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="arriving">
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <button class="brand" id="home" type="button" aria-label="Back to overview">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+  <nav class="dock glass" id="dock" aria-label="Sections"></nav>
+  <div class="menu-wrap">
+    <button class="round glass" id="soundBtn" type="button" aria-label="Ocean sounds" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 8c2.400-2.400 4.700-2.400 7.100 0s4.700 2.400 7.100 0 3.200-2.100 4.800-1.400"/><path d="M2.500 13c2.400-2.400 4.700-2.400 7.100 0s4.700 2.400 7.100 0 3.200-2.100 4.800-1.400"/><path d="M2.500 18c2.400-2.400 4.700-2.400 7.100 0s4.700 2.400 7.100 0 3.200-2.100 4.800-1.400"/></svg>
+    </button>
+    <button class="round glass" id="lookBtn" type="button" aria-label="Look around" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="2.800"/></svg>
+    </button>
+    <button class="round glass" id="menuBtn" type="button" aria-label="Your data" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>
+    </button>
+    <div class="menu glass" id="menu" hidden>
+      <button type="button" id="sampleBtn">Show sample data</button>
+      <button type="button" id="exportBtn">Export backup</button>
+      <button type="button" id="importBtn">Import backup</button>
+      <p>Entries are saved in this browser only.</p>
+    </div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+</header>
+
+<div class="sample glass" id="sampleBar" hidden>
+  <span>You're looking at sample data</span>
+  <button type="button" id="sampleExit">Switch to mine</button>
+</div>
+
+<main>
+  <section id="hub" class="hub" aria-label="Overview">
+    <div class="stage" id="stage">
+      <svg id="wires" aria-hidden="true"></svg>
+      <button class="core glass" id="core" type="button"></button>
+      <div id="nodes"></div>
+    </div>
+  </section>
+
+  <section id="detail" class="detail" aria-labelledby="secTitle" hidden>
+    <div class="wrap window glass" id="win">
+      <div class="head">
+        <div>
+          <h1 id="secTitle" tabindex="-1"></h1>
+          <p class="hero"><span id="heroVal"></span><small id="heroUnit"></small></p>
+          <p class="delta" id="delta"></p>
+        </div>
+        <div class="controls">
+          <div class="seg" id="rangeSeg" role="group" aria-label="Time range"></div>
+          <div class="seg" id="modeSeg" role="group" aria-label="Chart type"></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="panel chart-panel">
+          <div class="chart-top">
+            <div class="legend" id="legend"></div>
+            <div class="pager">
+              <button type="button" class="round sm" id="older" aria-label="Earlier period"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+              <span id="period"></span>
+              <button type="button" class="round sm" id="newer" aria-label="Later period"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="chart" id="chart" tabindex="0" role="group"></div>
+        </div>
+        <aside class="panel log" id="log" aria-label="Add an entry"></aside>
+      </div>
+
+      <dl class="stats" id="stats"></dl>
+    </div>
+  </section>
+</main>
+
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <!-- the same glass, fine enough for the small logo -->
+        <filter id="glassMark" x="-40%" y="-40%" width="180%" height="190%" color-interpolation-filters="sRGB">
+          <feMorphology in="SourceAlpha" operator="erode" radius=".65" result="in1"/><feComposite in="SourceAlpha" in2="in1" operator="out" result="edge"/>
+          <feFlood flood-color="#fff" flood-opacity=".85"/><feComposite in2="edge" operator="in" result="rim"/>
+          <feFlood flood-color="#fff" flood-opacity=".14"/><feComposite in2="SourceAlpha" operator="in" result="body"/>
+          <feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/><feOffset dy="1.5"/><feComposite in2="SourceAlpha" operator="out" result="cast"/><feFlood flood-color="#1c1030" flood-opacity=".5"/><feComposite in2="cast" operator="in" result="shadow"/>
+          <feMerge><feMergeNode in="shadow"/><feMergeNode in="body"/><feMergeNode in="rim"/></feMerge>
+        </filter>
+      </svg>
+<script src="world.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
