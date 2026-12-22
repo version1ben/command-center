@@ -341,14 +341,12 @@ main { position: relative; }
 .brand svg { width: 34px; stroke-width: 5.2; stroke-linecap: round; overflow: visible; filter: url(#glassMark); transition: rotate .6s var(--ease); }
 .brand:hover svg { rotate: 90deg; }
 
-/* ---------- ocean sound button: the waves roll while it plays ---------- */
-#soundBtn path { transition: opacity .4s; opacity: .55; }
+/* ---------- music button: the note sways while it plays ---------- */
+#soundBtn svg { opacity: .6; transition: opacity .4s; }
 #soundBtn[aria-pressed="true"] { color: var(--ink); }
-#soundBtn[aria-pressed="true"] path { opacity: 1; animation: roll 5s ease-in-out infinite alternate; }
-#soundBtn[aria-pressed="true"] path:nth-child(2) { animation-delay: -1.700s; }
-#soundBtn[aria-pressed="true"] path:nth-child(3) { animation-delay: -3.400s; }
-@keyframes roll { from { transform: translateX(-1.300px); } to { transform: translateX(1.300px); } }
-@media (prefers-reduced-motion: reduce) { #soundBtn path { animation: none !important; } }
+#soundBtn[aria-pressed="true"] svg { opacity: 1; animation: sway 5s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { #soundBtn svg { animation: none !important; } }
 
 /* ---------- your own workouts ---------- */
 .chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
